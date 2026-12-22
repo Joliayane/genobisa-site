@@ -31,7 +31,7 @@
   onScroll();
 
   // Reveal on scroll
-  var items = document.querySelectorAll(".section-head, .note, .tk, .photo-frame, .g, .card");
+  var items = document.querySelectorAll(".section-head, .note, .tk, .photo-frame, .g, .card, .cert");
   items.forEach(function (el) { el.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -44,5 +44,18 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-
+  // Certificate lightbox
+  var box = document.createElement("div");
+  box.className = "lightbox";
+  box.innerHTML = '<img alt="" />';
+  document.body.appendChild(box);
+  var boxImg = box.querySelector("img");
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".cert .ph img");
+    if (img) { boxImg.src = img.src; boxImg.alt = img.alt; box.classList.add("open"); return; }
+    if (box.classList.contains("open")) box.classList.remove("open");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") box.classList.remove("open");
+  });
 })();
